@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mận Bắc Hà Lào Cai - Tinh Hoa Cao Nguyên Trắng</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="a/style.css">
+</head>
+<body>
+
+    <!-- THANH THÔNG BÁO HỌC TẬP BẮT BUỘC -->
+    <div class="edu-banner">
+        <span class="edu-badge">THÔNG BÁO</span>
+        <span>Đây là 1 website phục vụ học tập, không phải sản phẩm kinh doanh. Mọi dữ liệu giá cả và đơn hàng đều mang tính chất mô phỏng.</span>
+    </div>
+
+    <!-- HEADER & ĐIỀU HƯỚNG 7 TRANG -->
+    <header class="main-header">
+        <div class="container header-inner">
+            <a href="#home" class="brand" onclick="navigateTo('home'); return false;">
+                <img src="photo/logo.png" alt="Logo Mận Bắc Hà" class="brand-logo" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                <div class="brand-fallback" style="display:none;">🍑</div>
+                <div class="brand-text">
+                    <span class="brand-title">Mận Bắc Hà</span>
+                    <span class="brand-sub">Cao Nguyên Trắng • Lào Cai</span>
+                </div>
+            </a>
+
+            <nav class="main-nav" id="mainNav">
+                <a href="#home" class="nav-link active" data-page="home" onclick="navigateTo('home'); return false;">1. Trang chủ</a>
+                <a href="#shop" class="nav-link" data-page="shop" onclick="navigateTo('shop'); return false;">2. Sản phẩm</a>
+                <a href="#detail" class="nav-link" data-page="detail" onclick="navigateTo('detail'); return false;">3. Chi tiết SP</a>
+                <a href="#cart" class="nav-link" data-page="cart" onclick="navigateTo('cart'); return false;">4. Giỏ hàng</a>
+                <a href="#checkout" class="nav-link" data-page="checkout" onclick="navigateTo('checkout'); return false;">5. Đặt hàng</a>
+                <a href="#tracking" class="nav-link" data-page="tracking" onclick="navigateTo('tracking'); return false;">6. Tra cứu đơn</a>
+                <a href="#story" class="nav-link" data-page="story" onclick="navigateTo('story'); return false;">7. Câu chuyện Bắc Hà</a>
+            </nav>
+
+            <div class="header-actions">
+                <button class="cart-btn" onclick="navigateTo('cart')" title="Xem giỏ hàng">
+                    <span class="cart-icon">🛒</span>
+                    <span class="cart-label">Giỏ hàng</span>
+                    <span class="cart-badge" id="headerCartCount">0</span>
+                </button>
+                <button class="mobile-menu-btn" onclick="toggleMobileMenu()">☰</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- KHU VỰC HIỂN THỊ NỘI DUNG 7 TRANG -->
+    <main class="main-content">
+
+        <!-- ==================== TRANG 1: TRANG CHỦ ==================== -->
+        <section id="page-home" class="page-section active">
+            <div class="hero-section">
+                <div class="container hero-grid">
+                    <div class="hero-content">
+                        <span class="hero-tag">Đặc Sản Vùng Cao Lào Cai • Quanh Năm</span>
+                        <h1>Vị Ngọt Giòn Thanh Mát Từ Nắng Gió Cao Nguyên Bắc Hà</h1>
+                        <p>Khám phá hệ sinh thái đặc sản từ trái mận Tam Hoa, mận Tả Van tươi hái tại vườn đến các dòng sản phẩm chế biến tinh tế: mận sấy dẻo, siro mận, rượu mận ngâm ủ truyền thống và mứt mận thủ công.</p>
+                        <div class="hero-btns">
+                            <button class="btn btn-primary" onclick="navigateTo('shop')">Khám phá cửa hàng ngay</button>
+                            <button class="btn btn-outline" onclick="navigateTo('story')">Tìm hiểu vùng trồng Bắc Hà</button>
+                        </div>
+                        <div class="hero-stats">
+                            <div class="stat-item">
+                                <strong>1.000m+</strong>
+                                <span>Độ cao khí hậu ôn đới</span>
+                            </div>
+                            <div class="stat-item">
+                                <strong>100%</strong>
+                                <span>Mận bản địa Lào Cai</span>
+                            </div>
+                            <div class="stat-item">
+                                <strong>12+</strong>
+                                <span>Sản phẩm tươi & chế biến</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="hero-visual">
+                        <div class="hero-card-main">
+                            <img src="photo/sp.jpg" alt="Mận Bắc Hà Lào Cai" class="hero-img" onerror="this.src=getPlumSvgDataUri('#7A1C32', '#F8F3ED', 'Mận Tam Hoa Bắc Hà')">
+                            <div class="hero-float-badge">
+                                <span class="badge-dot"></span>
+                                <div>
+                                    <strong>Thu hoạch chuẩn VietGAP</strong>
+                                    <small>Giao lạnh toàn quốc 24h - 48h</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Danh mục nhanh -->
+            <div class="container section-block">
+                <div class="section-header">
+                    <h2>Danh Mục Sản Phẩm Đặc Trưng</h2>
+                    <p>Phục vụ trọn vẹn nhu cầu thưởng thức trái cây tươi theo mùa và đặc sản chế biến quanh năm</p>
+                </div>
+                <div class="category-grid">
+                    <div class="cat-card" onclick="filterAndGoShop('fresh')">
+                        <div class="cat-icon">🍒</div>
+                        <h3>Mận Tươi Tuyển Chọn</h3>
+                        <p>Mận Tam Hoa, mận Tả Van, mận Hậu giòn rụm phủ phấn trắng tự nhiên.</p>
+                        <span class="cat-link">Xem sản phẩm →</span>
+                    </div>
+                    <div class="cat-card" onclick="filterAndGoShop('dried')">
+                        <div class="cat-icon">🍯</div>
+                        <h3>Mận Sấy & Ô Mai</h3>
+                        <p>Mận sấy dẻo giữ nguyên vị chua ngọt hài hòa, ô mai mận xào gừng ấm nồng.</p>
+                        <span class="cat-link">Xem sản phẩm →</span>
+                    </div>
+                    <div class="cat-card" onclick="filterAndGoShop('drink')">
+                        <div class="cat-icon">🍷</div>
+                        <h3>Siro & Đồ Uống Lên Men</h3>
+                        <p>Siro mận giải nhiệt mùa hè và rượu mận Bắc Hà ủ men lá truyền thống.</p>
+                        <span class="cat-link">Xem sản phẩm →</span>
+                    </div>
+                    <div class="cat-card" onclick="filterAndGoShop('combo')">
+                        <div class="cat-icon">🎁</div>
+                        <h3>Mứt & Hộp Quà Biếu</h3>
+                        <p>Mứt mận phết bánh mì và set quà tặng thổ cẩm mang đậm bản sắc Lào Cai.</p>
+                        <span class="cat-link">Xem sản phẩm →</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sản phẩm nổi bật -->
+            <div class="container section-block">
+                <div class="section-header flex-between">
+                    <div>
+                        <h2>Sản Phẩm Bán Chạy Nhất</h2>
+                        <p>Được khách hàng yêu thích và đánh giá cao nhất tuần qua</p>
+                    </div>
+                    <button class="btn btn-secondary" onclick="navigateTo('shop')">Xem tất cả 12 sản phẩm</button>
+                </div>
+                <div class="product-grid" id="featuredProductsGrid"></div>
+            </div>
+        </section>
+
+        <!-- ==================== TRANG 2: CỬA HÀNG SẢN PHẨM ==================== -->
+        <section id="page-shop" class="page-section">
+            <div class="container section-block">
+                <div class="page-banner">
+                    <h1>Cửa Hàng Đặc Sản Mận Bắc Hà</h1>
+                    <p>Đa dạng lựa chọn từ trái cây tươi hái tại vườn đến thực phẩm chế biến đóng gói tiêu chuẩn</p>
+                </div>
+
+                <!-- Bộ lọc & Tìm kiếm -->
+                <div class="shop-toolbar">
+                    <div class="filter-tabs" id="categoryFilterTabs">
+                        <button class="filter-btn active" data-cat="all" onclick="setShopCategory('all')">Tất cả (12)</button>
+                        <button class="filter-btn" data-cat="fresh" onclick="setShopCategory('fresh')">Mận tươi</button>
+                        <button class="filter-btn" data-cat="dried" onclick="setShopCategory('dried')">Mận sấy & Ô mai</button>
+                        <button class="filter-btn" data-cat="drink" onclick="setShopCategory('drink')">Siro & Rượu mận</button>
+                        <button class="filter-btn" data-cat="combo" onclick="setShopCategory('combo')">Mứt & Combo quà</button>
+                    </div>
+                    <div class="search-sort-box">
+                        <input type="text" id="shopSearchInput" placeholder="Tìm tên sản phẩm..." oninput="renderShopProducts()">
+                        <select id="shopSortSelect" onchange="renderShopProducts()">
+                            <option value="default">Sắp xếp: Mặc định</option>
+                            <option value="price-asc">Giá: Thấp đến Cao</option>
+                            <option value="price-desc">Giá: Cao đến Thấp</option>
+                            <option value="rating">Đánh giá cao nhất</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Lưới sản phẩm -->
+                <div class="product-grid" id="shopProductsGrid"></div>
+            </div>
+        </section>
+
+        <!-- ==================== TRANG 3: CHI TIẾT SẢN PHẨM ==================== -->
+        <section id="page-detail" class="page-section">
+            <div class="container section-block">
+                <div class="breadcrumb">
+                    <a href="#home" onclick="navigateTo('home'); return false;">Trang chủ</a> / 
+                    <a href="#shop" onclick="navigateTo('shop'); return false;">Sản phẩm</a> / 
+                    <span id="detailBreadcrumbName">Chi tiết sản phẩm</span>
+                </div>
+                <div id="productDetailContainer"></div>
+
+                <!-- Sản phẩm liên quan -->
+                <div class="related-block">
+                    <h3>Có Thể Bạn Cũng Thích</h3>
+                    <div class="product-grid" id="relatedProductsGrid"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== TRANG 4: GIỎ HÀNG ==================== -->
+        <section id="page-cart" class="page-section">
+            <div class="container section-block">
+                <div class="page-banner">
+                    <h1>Giỏ Hàng Của Bạn</h1>
+                    <p>Kiểm tra lại số lượng, áp dụng mã ưu đãi trước khi tiến hành đặt hàng</p>
+                </div>
+
+                <div class="cart-layout" id="cartPageContent"></div>
+            </div>
+        </section>
+
+        <!-- ==================== TRANG 5: ĐẶT HÀNG CHI TIẾT (4 BƯỚC) ==================== -->
+        <section id="page-checkout" class="page-section">
+            <div class="container section-block">
+                <div class="page-banner">
+                    <h1>Quy Trình Đặt Hàng Trực Tuyến</h1>
+                    <p>Hoàn tất 4 bước đơn giản để nhận đặc sản Bắc Hà tận tay</p>
+                </div>
+
+                <!-- Thanh tiến trình 4 bước -->
+                <div class="stepper">
+                    <div class="step-item active" id="step-ind-1">
+                        <div class="step-circle">1</div>
+                        <span>Thông tin nhận hàng</span>
+                    </div>
+                    <div class="step-line"></div>
+                    <div class="step-item" id="step-ind-2">
+                        <div class="step-circle">2</div>
+                        <span>Vận chuyển & Bảo quản</span>
+                    </div>
+                    <div class="step-line"></div>
+                    <div class="step-item" id="step-ind-3">
+                        <div class="step-circle">3</div>
+                        <span>Thanh toán</span>
+                    </div>
+                    <div class="step-line"></div>
+                    <div class="step-item" id="step-ind-4">
+                        <div class="step-circle">4</div>
+                        <span>Xác nhận & Hoàn tất</span>
+                    </div>
+                </div>
+
+                <div class="checkout-grid">
+                    <!-- Cột trái: Biểu mẫu 4 bước -->
+                    <div class="checkout-form-card">
+                        <!-- BƯỚC 1 -->
+                        <div class="checkout-step-panel active" id="checkout-step-1">
+                            <h3>Bước 1: Thông Tin Người Nhận Hàng</h3>
+                            <div class="form-group">
+                                <label>Họ và tên người nhận *</label>
+                                <input type="text" id="custName" placeholder="Ví dụ: Nguyễn Văn An" required>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label>Số điện thoại liên hệ *</label>
+                                    <input type="tel" id="custPhone" placeholder="Ví dụ: 0912 345 678" required>
+                                </div>
+                                <div class="form-group">
+                                    <label>Email nhận hóa đơn (tùy chọn)</label>
+                                    <input type="email" id="custEmail" placeholder="email@example.com">
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label>Tỉnh / Thành phố *</label>
+                                    <select id="custCity">
+                                        <option value="Lào Cai">Lào Cai</option>
+                                        <option value="Hà Nội">Hà Nội</option>
+                                        <option value="Hải Phòng">Hải Phòng</option>
+                                        <option value="Đà Nẵng">Đà Nẵng</option>
+                                        <option value="TP. Hồ Chí Minh">TP. Hồ Chí Minh</option>
+                                        <option value="Tỉnh thành khác">Tỉnh thành khác</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label>Quận / Huyện / Thị xã *</label>
+                                    <input type="text" id="custDistrict" placeholder="Nhập Quận/Huyện">
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label>Địa chỉ giao hàng chi tiết *</label>
+                                <input type="text" id="custAddress" placeholder="Số nhà, tên đường, phường/xã...">
+                            </div>
+                            <div class="form-group">
+                                <label>Ghi chú đơn hàng</label>
+                                <textarea id="custNote" rows="2" placeholder="Ví dụ: Giao giờ hành chính, đóng thùng xốp kỹ..."></textarea>
+                            </div>
+                            <div class="step-actions right">
+                                <button class="btn btn-primary" onclick="goToCheckoutStep(2)">Tiếp tục Bước 2 →</button>
+                            </div>
+                        </div>
+
+                        <!-- BƯỚC 2 -->
+                        <div class="checkout-step-panel" id="checkout-step-2">
+                            <h3>Bước 2: Phương Thức Vận Chuyển & Đóng Gói</h3>
+                            <div class="radio-card-list">
+                                <label class="radio-card">
+                                    <input type="radio" name="shippingMethod" value="standard" checked onchange="updateCheckoutSummary()">
+                                    <div class="radio-card-body">
+                                        <div class="flex-between">
+                                            <strong>Giao hàng Tiêu chuẩn (Đường bộ)</strong>
+                                            <span class="price-tag">30.000đ</span>
+                                        </div>
+                                        <p>Thời gian dự kiến: 2 - 4 ngày. Đóng thùng carton 5 lớp thoáng khí.</p>
+                                    </div>
+                                </label>
+                                <label class="radio-card">
+                                    <input type="radio" name="shippingMethod" value="cold" onchange="updateCheckoutSummary()">
+                                    <div class="radio-card-body">
+                                        <div class="flex-between">
+                                            <strong>Giao Nhanh Bảo Quản Lạnh (Khuyên dùng cho Mận Tươi)</strong>
+                                            <span class="price-tag">55.000đ</span>
+                                        </div>
+                                        <p>Thời gian dự kiến: 24h - 36h. Đóng thùng xốp kèm túi đá gel giữ nguyên lớp phấn và độ giòn của mận.</p>
+                                    </div>
+                                </label>
+                                <label class="radio-card">
+                                    <input type="radio" name="shippingMethod" value="pickup" onchange="updateCheckoutSummary()">
+                                    <div class="radio-card-body">
+                                        <div class="flex-between">
+                                            <strong>Nhận trực tiếp tại điểm giới thiệu sản phẩm Lào Cai</strong>
+                                            <span class="price-tag">Miễn phí</span>
+                                        </div>
+                                        <p>Địa chỉ: Thị trấn Bắc Hà hoặc TP. Lào Cai.</p>
+                                    </div>
+                                </label>
+                            </div>
+                            <div class="step-actions">
+                                <button class="btn btn-outline" onclick="goToCheckoutStep(1)">← Quay lại Bước 1</button>
+                                <button class="btn btn-primary" onclick="goToCheckoutStep(3)">Tiếp tục Bước 3 →</button>
+                            </div>
+                        </div>
+
+                        <!-- BƯỚC 3 -->
+                        <div class="checkout-step-panel" id="checkout-step-3">
+                            <h3>Bước 3: Phương Thức Thanh Toán</h3>
+                            <div class="radio-card-list">
+                                <label class="radio-card">
+                                    <input type="radio" name="paymentMethod" value="COD" checked onchange="toggleBankInfo()">
+                                    <div class="radio-card-body">
+                                        <strong>Thanh toán tiền mặt khi nhận hàng (COD)</strong>
+                                        <p>Kiểm tra tình trạng ngoại quan sản phẩm trước khi thanh toán cho nhân viên giao hàng.</p>
+                                    </div>
+                                </label>
+                                <label class="radio-card">
+                                    <input type="radio" name="paymentMethod" value="BANK" onchange="toggleBankInfo()">
+                                    <div class="radio-card-body">
+                                        <strong>Chuyển khoản ngân hàng / VietQR (Mô phỏng)</strong>
+                                        <p>Xác nhận đơn hàng tức thì qua mã QR ngân hàng.</p>
+                                        <div id="bankQrBox" class="bank-qr-box" style="display:none;">
+                                            <p><strong>Ngân hàng:</strong> Vietcombank Lào Cai (Mô phỏng)</p>
+                                            <p><strong>Chủ tài khoản:</strong> HTX ĐẶC SẢN MẬN BẮC HÀ</p>
+                                            <p><strong>Số tài khoản:</strong> 0123 456 789 999</p>
+                                            <p class="small-note">* Lưu ý: Đây là website học tập, vui lòng không chuyển tiền thật.</p>
+                                        </div>
+                                    </div>
+                                </label>
+                                <label class="radio-card">
+                                    <input type="radio" name="paymentMethod" value="EWALLET" onchange="toggleBankInfo()">
+                                    <div class="radio-card-body">
+                                        <strong>Ví điện tử MoMo / ZaloPay (Mô phỏng)</strong>
+                                        <p>Thanh toán nhanh qua ứng dụng ví điện tử trên điện thoại.</p>
+                                    </div>
+                                </label>
+                            </div>
+                            <div class="step-actions">
+                                <button class="btn btn-outline" onclick="goToCheckoutStep(2)">← Quay lại Bước 2</button>
+                                <button class="btn btn-primary" onclick="goToCheckoutStep(4)">Tiếp tục Bước 4 →</button>
+                            </div>
+                        </div>
+
+                        <!-- BƯỚC 4 -->
+                        <div class="checkout-step-panel" id="checkout-step-4">
+                            <h3>Bước 4: Kiểm Tra & Xác Nhận Đặt Hàng</h3>
+                            <div class="review-box" id="checkoutReviewBox"></div>
+                            <div class="edu-notice-inline">
+                                ⚠️ <strong>Xác nhận học tập:</strong> Đơn hàng này được lưu trên trình duyệt (LocalStorage) nhằm mục đích thực hành quy trình thương mại điện tử.
+                            </div>
+                            <div class="step-actions">
+                                <button class="btn btn-outline" onclick="goToCheckoutStep(3)">← Quay lại Bước 3</button>
+                                <button class="btn btn-success" onclick="submitOrder()">✓ Hoàn Tất Đặt Hàng</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Cột phải: Tóm tắt đơn hàng -->
+                    <div class="checkout-summary-card">
+                        <h3>Tóm Tắt Đơn Hàng</h3>
+                        <div id="checkoutItemsList" class="checkout-items-list"></div>
+                        <div class="promo-box">
+                            <input type="text" id="checkoutPromoInput" placeholder="Mã giảm giá (VD: BACHA10)">
+                            <button class="btn btn-secondary btn-sm" onclick="applyPromoCode()">Áp dụng</button>
+                        </div>
+                        <div id="promoMessage" class="promo-msg"></div>
+                        <div class="summary-lines">
+                            <div class="sum-row"><span>Tạm tính:</span><strong id="sumSubtotal">0đ</strong></div>
+                            <div class="sum-row"><span>Phí vận chuyển:</span><strong id="sumShipping">30.000đ</strong></div>
+                            <div class="sum-row discount"><span>Giảm giá:</span><strong id="sumDiscount">-0đ</strong></div>
+                            <div class="sum-row total"><span>Tổng thanh toán:</span><strong id="sumTotal">0đ</strong></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== TRANG 6: TRA CỨU ĐƠN HÀNG ==================== -->
+        <section id="page-tracking" class="page-section">
+            <div class="container section-block">
+                <div class="page-banner">
+                    <h1>Tra Cứu & Lịch Sử Đơn Hàng</h1>
+                    <p>Theo dõi trạng thái xử lý và vận chuyển các đơn hàng bạn đã tạo trên hệ thống</p>
+                </div>
+
+                <div class="tracking-search-bar">
+                    <input type="text" id="trackOrderInput" placeholder="Nhập mã đơn hàng (VD: MBH-839201) hoặc số điện thoại...">
+                    <button class="btn btn-primary" onclick="searchOrders()">Tra cứu đơn</button>
+                    <button class="btn btn-outline" onclick="renderOrderHistory()">Hiện tất cả đơn</button>
+                </div>
+
+                <div id="orderHistoryList" class="order-history-list"></div>
+            </div>
+        </section>
+
+        <!-- ==================== TRANG 7: CÂU CHUYỆN & CẨM NANG BẮC HÀ ==================== -->
+        <section id="page-story" class="page-section">
+            <div class="container section-block">
+                <div class="page-banner">
+                    <h1>Câu Chuyện Cao Nguyên Trắng Bắc Hà</h1>
+                    <p>Hành trình nâng tầm nông sản bản địa Lào Cai từ mùa hoa mận trắng đến bàn ăn bốn mùa</p>
+                </div>
+
+                <div class="story-grid">
+                    <article class="story-card">
+                        <div class="story-badge">Thổ Nhưỡng & Khí Hậu</div>
+                        <h3>Vì Sao Mận Bắc Hà Có Hương Vị Khác Biệt?</h3>
+                        <p>Nằm ở độ cao trung bình từ 1.000m đến 1.500m so với mực nước biển, cao nguyên Bắc Hà (Lào Cai) sở hữu biên độ nhiệt ngày và đêm lớn cùng sương mù bao phủ quanh năm. Điều kiện tự nhiên này giúp trái mận Tam Hoa tích tụ lượng đường tự nhiên cao, thịt quả đỏ thẫm, giòn tan và phủ lớp phấn trắng đặc trưng.</p>
+                    </article>
+
+                    <article class="story-card">
+                        <div class="story-badge">Giải Pháp Quanh Năm</div>
+                        <h3>Từ Trái Tươi Ngắn Ngày Đến Chuỗi Giá Trị Chế Biến</h3>
+                        <p>Mùa mận tươi Bắc Hà thường chỉ kéo dài từ tháng 5 đến tháng 7 hàng năm. Để khắc phục tính mùa vụ và nâng cao thu nhập cho bà con đồng bào Mông, Tày, Nùng tại địa phương, các sản phẩm sấy dẻo, siro cô đặc, rượu mận men lá và mứt thủ công đã ra đời, giúp thực khách thưởng thức hương vị Bắc Hà suốt 365 ngày.</p>
+                    </article>
+
+                    <article class="story-card">
+                        <div class="story-badge">Cẩm Nang Bảo Quản</div>
+                        <h3>Bí Quyết Giữ Mận Tươi Giòn Lâu Tại Nhà</h3>
+                        <ul class="story-list">
+                            <li><strong>Không rửa trước khi cất:</strong> Lớp phấn trắng tự nhiên là màng bảo vệ giúp mận không bị mất nước và vi khuẩn xâm nhập.</li>
+                            <li><strong>Bảo quản ngăn mát:</strong> Cho mận vào hộp thoáng khí hoặc túi giấy ở nhiệt độ 4°C - 6°C có thể giữ độ giòn từ 7 - 10 ngày.</li>
+                            <li><strong>Với đồ chế biến:</strong> Siro và mứt mận nên đậy kín nắp sau mỗi lần dùng, bảo quản nơi khô ráo hoặc ngăn mát tủ lạnh.</li>
+                        </ul>
+                    </article>
+
+                    <article class="story-card">
+                        <div class="story-badge">Thông Tin Dự Án Học Tập</div>
+                        <h3>Giới Thiệu Mô Hình Website</h3>
+                        <p>Website được xây dựng phục vụ mục đích học tập và nghiên cứu thương mại điện tử nông sản địa phương tỉnh Lào Cai. Giao diện lấy cảm hứng từ sắc đỏ tím của mận chín, màu xanh rừng núi Tây Bắc và sắc trắng tinh khôi của mùa hoa mận Bắc Hà.</p>
+                        <button class="btn btn-primary" onclick="navigateTo('shop')" style="margin-top: 12px;">Trải nghiệm mua sắm mô phỏng</button>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="main-footer">
+        <div class="container footer-grid">
+            <div>
+                <h4>Mận Bắc Hà - Lào Cai</h4>
+                <p>Website giới thiệu và mô phỏng quy trình thương mại điện tử đặc sản nông nghiệp Cao nguyên trắng Bắc Hà, tỉnh Lào Cai.</p>
+                <p class="footer-warning">⚠️ Lưu ý: Đây là website phục vụ học tập, không phải sản phẩm kinh doanh thương mại.</p>
+            </div>
+            <div>
+                <h4>Điều Hướng Nhanh</h4>
+                <ul>
+                    <li><a href="#home" onclick="navigateTo('home'); return false;">Trang chủ</a></li>
+                    <li><a href="#shop" onclick="navigateTo('shop'); return false;">Cửa hàng sản phẩm</a></li>
+                    <li><a href="#cart" onclick="navigateTo('cart'); return false;">Giỏ hàng của bạn</a></li>
+                    <li><a href="#tracking" onclick="navigateTo('tracking'); return false;">Tra cứu đơn hàng</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4>Liên Hệ Mô Phỏng</h4>
+                <p>📍 Khu vực: Thị trấn Bắc Hà, Huyện Bắc Hà, Tỉnh Lào Cai</p>
+                <p>📞 Hotline học tập: 0214 3880 xxx</p>
+                <p>🕒 Giờ mở cửa: 07:30 - 21:00 hàng ngày</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2026 Dự án Website Học Tập - Đặc Sản Mận Bắc Hà Lào Cai.</p>
+        </div>
+    </footer>
+
+    <!-- THÔNG BÁO TOAST -->
+    <div id="toastContainer" class="toast-container"></div>
+
+    <script src="a/logic.js"></script>
+</body>
+</html>
